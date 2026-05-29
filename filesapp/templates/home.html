@@ -1,0 +1,255 @@
+
+raw
+File manager · HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>File Manager</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;}
+ 
+    body{
+      background:#fdf6ec;
+      min-height:100vh;
+      font-family:'Caveat',cursive;
+      padding:2rem;
+    }
+ 
+    .paper{
+      background:#fff;
+      border:2px solid #e8d5b0;
+      border-radius:4px;
+      max-width:680px;
+      margin:0 auto;
+      padding:2.5rem;
+      box-shadow:4px 4px 0 #f0c080,8px 8px 0 #e8b860;
+    }
+ 
+    h1{
+      font-size:2.8rem;
+      font-weight:700;
+      color:#e85d04;
+      letter-spacing:0.02em;
+      margin-bottom:0.2rem;
+      line-height:1;
+    }
+ 
+    .under{
+      height:3px;
+      background:#e85d04;
+      width:100%;
+      border-radius:2px;
+      margin-bottom:1.8rem;
+      opacity:0.3;
+    }
+ 
+    .dz{
+      border:2.5px dashed #f4a261;
+      border-radius:12px;
+      padding:2.5rem 1.5rem;
+      text-align:center;
+      cursor:pointer;
+      transition:background 0.2s;
+      margin-bottom:1.5rem;
+      background:#fffaf4;
+    }
+    .dz:hover,.dz.on{background:#fff3e0;}
+    .dz:hover{border-color:#e85d04;}
+ 
+    .dz-icon{
+      font-size:2.8rem;
+      color:#f4a261;
+      display:block;
+      margin-bottom:0.5rem;
+      transition:transform 0.3s;
+    }
+    .dz:hover .dz-icon{transform:translateY(-5px);color:#e85d04;}
+ 
+    .dz-txt{font-size:1.5rem;color:#c96a1e;font-weight:600;}
+    .dz-sub{font-size:1.1rem;color:#d4956a;margin-top:0.2rem;}
+ 
+    input[type=file]{
+      margin-top:1rem;
+      font-family:'Caveat',cursive;
+      font-size:1rem;
+      color:#c96a1e;
+      width:100%;
+      cursor:pointer;
+    }
+    input[type=file]::file-selector-button{
+      font-family:'Caveat',cursive;
+      font-size:1rem;
+      background:#fff3e0;
+      border:1.5px solid #f4a261;
+      color:#e85d04;
+      padding:4px 14px;
+      border-radius:6px;
+      cursor:pointer;
+      margin-right:10px;
+    }
+    input[type=file]::file-selector-button:hover{background:#ffe0b2;}
+ 
+    .btn{
+      width:100%;
+      font-family:'Caveat',cursive;
+      font-size:1.5rem;
+      font-weight:700;
+      background:#e85d04;
+      color:#fff;
+      border:none;
+      border-radius:10px;
+      padding:0.7rem;
+      cursor:pointer;
+      letter-spacing:0.04em;
+      transition:all 0.2s;
+      margin-bottom:2rem;
+    }
+    .btn:hover{background:#c94f00;transform:translateY(-2px);}
+    .btn:active{transform:translateY(0);}
+ 
+    .divider{
+      display:flex;align-items:center;gap:0.8rem;
+      margin-bottom:1.5rem;
+    }
+    .divider-line{flex:1;height:1.5px;background:#f4a261;opacity:0.4;}
+    .divider-txt{font-size:1.2rem;color:#f4a261;white-space:nowrap;}
+ 
+    .file-item{
+      display:flex;align-items:center;gap:1rem;
+      padding:0.9rem 1rem;
+      border-radius:10px;
+      background:#fffaf4;
+      border:1.5px solid #f0d5b0;
+      margin-bottom:0.7rem;
+      transition:all 0.2s;
+      animation:popIn 0.3s ease both;
+    }
+    @keyframes popIn{
+      from{opacity:0;transform:scale(0.96);}
+      to{opacity:1;transform:scale(1);}
+    }
+    .file-item:hover{border-color:#f4a261;background:#fff3e0;transform:translateY(-1px);}
+ 
+    .fi-icon{font-size:1.8rem;color:#f4a261;flex-shrink:0;}
+    .fi-info{flex:1;min-width:0;}
+    .fi-name{font-size:1.25rem;font-weight:600;color:#7a3b0a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .fi-meta{font-size:1rem;color:#c49a6c;}
+ 
+    .dl{
+      font-family:'Caveat',cursive;
+      font-size:1.05rem;
+      font-weight:600;
+      color:#e85d04;
+      background:#fff3e0;
+      border:1.5px solid #f4a261;
+      border-radius:8px;
+      padding:5px 14px;
+      cursor:pointer;
+      text-decoration:none;
+      transition:all 0.15s;
+      white-space:nowrap;
+    }
+    .dl:hover{background:#e85d04;color:#fff;border-color:#e85d04;}
+ 
+    .empty{
+      text-align:center;
+      padding:2.5rem 0;
+      color:#d4a57a;
+      font-size:1.3rem;
+    }
+    .empty i{font-size:2.5rem;display:block;margin-bottom:0.5rem;opacity:0.4;}
+  </style>
+</head>
+<body>
+ 
+  <div class="paper">
+    <h1>File Manager</h1>
+    <div class="under"></div>
+ 
+    <div class="dz" id="dz">
+      <i class="ti ti-upload dz-icon"></i>
+      <div class="dz-txt">Drop your file here</div>
+      <div class="dz-sub">or pick one below</div>
+      <input type="file" id="fi">
+    </div>
+ 
+    <button class="btn" id="ubtn">Upload File</button>
+ 
+    <div class="divider">
+      <div class="divider-line"></div>
+      <span class="divider-txt">uploaded files</span>
+      <div class="divider-line"></div>
+    </div>
+ 
+    <div id="flist"></div>
+  </div>
+ 
+  <script>
+    let files = [];
+    try { files = JSON.parse(localStorage.getItem('cf2') || '[]'); } catch {}
+ 
+    const dz   = document.getElementById('dz');
+    const fi   = document.getElementById('fi');
+    const ubtn = document.getElementById('ubtn');
+    const flist= document.getElementById('flist');
+ 
+    function fmt(b) {
+      if (b < 1024) return b + ' B';
+      if (b < 1048576) return Math.round(b / 1024) + ' KB';
+      return (b / 1048576).toFixed(1) + ' MB';
+    }
+    function fmtD(iso) {
+      return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+    }
+ 
+    function render() {
+      if (!files.length) {
+        flist.innerHTML = `<div class="empty"><i class="ti ti-folder"></i>No files yet — upload something!</div>`;
+        return;
+      }
+      flist.innerHTML = '';
+      files.forEach((f, i) => {
+        const d = document.createElement('div');
+        d.className = 'file-item';
+        d.style.animationDelay = (i * 0.05) + 's';
+        d.innerHTML = `
+          <i class="ti ti-file fi-icon"></i>
+          <div class="fi-info">
+            <div class="fi-name">${f.name}</div>
+            <div class="fi-meta">${fmt(f.size)} · ${fmtD(f.date)}</div>
+          </div>
+          <a href="${f.url}" download="${f.name}" class="dl">Download</a>
+        `;
+        flist.appendChild(d);
+      });
+    }
+ 
+    function save() {
+      try { localStorage.setItem('cf2', JSON.stringify(files)); } catch {}
+    }
+ 
+    function handle(f) {
+      const r = new FileReader();
+      r.onload = e => {
+        files.unshift({ name: f.name, size: f.size, date: new Date().toISOString(), url: e.target.result });
+        save(); render(); fi.value = '';
+        ubtn.textContent = 'Uploaded!';
+        setTimeout(() => { ubtn.textContent = 'Upload File'; }, 1800);
+      };
+      r.readAsDataURL(f);
+    }
+ 
+    ['dragenter', 'dragover'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('on'); }));
+    ['dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove('on'); }));
+    dz.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if (f) handle(f); });
+    ubtn.addEventListener('click', () => { if (!fi.files[0]) { fi.click(); return; } handle(fi.files[0]); });
+ 
+    render();
+  </script>
+ 
+</body>
+</html>
